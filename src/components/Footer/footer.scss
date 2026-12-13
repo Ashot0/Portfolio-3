@@ -1,0 +1,22 @@
+.footer {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	min-height: max(440px, 100svh);
+	overflow: hidden;
+	display: grid;
+	place-items: center;
+	color: white;
+	font-family: "Merriweather", serif;
+
+	&__solar-system { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+	&__wrapper { width: 100%; display: grid; gap: clamp(12px, 2vh, 28px); }
+	&__text-container { display: grid; place-items: center; height: clamp(60px, min(14vw, 18svh), 120px); }
+	&__text { font-size: clamp(2.5rem, min(7vw, 12svh), 7rem); font-weight: 400; line-height: 1.1; text-align: center; white-space: nowrap; }
+	&__text_for { display: flex; align-items: center; justify-content: center; }
+	&__text_for > span[aria-hidden] { display: inline-grid; place-items: center; width: 1em; }
+	&__sun-slot { display: inline-block; width: 1em; height: 1em; }
+	&__sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+	:deep(.bottom-block) { bottom: 4svh; height: 80px; z-index: 1; left: 50%; transform: translateX(-50%); }
+}

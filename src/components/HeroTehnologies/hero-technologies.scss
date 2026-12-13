@@ -1,0 +1,33 @@
+.technologies {
+	font-family: "Merriweather", serif;
+	font-size: clamp(1rem, 3vw, 3rem);
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	color: white;
+	text-align: center;
+
+	&__header-wrapper {
+		overflow: hidden;
+		padding-bottom: 0.15em;
+	}
+
+	&__list {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 12px 24px;
+		overflow: hidden;
+		padding-bottom: 0.15em;
+	}
+
+	&__element { display: inline-block; text-shadow: 0 3px 7px rgba(0, 0, 0, 0.4); }
+
+}
+
+@media (max-width: 480px) {
+	.technologies {
+		gap: 16px;
+		&__list { gap: 8px 16px; }
+	}
+}

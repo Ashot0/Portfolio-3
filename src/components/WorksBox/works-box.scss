@@ -1,0 +1,333 @@
+.works {
+	position: relative;
+	width: 100%;
+	font-family: "Merriweather", serif;
+	color: #eef3e7;
+
+	&__sticky {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		height: 100svh;
+		overflow: hidden;
+		isolation: isolate;
+		perspective: 1800px;
+		background: radial-gradient(ellipse at 50% 35%, rgba(102, 131, 61, 0.13), transparent 65%);
+	}
+
+	&__heading {
+		position: absolute;
+		z-index: 200;
+		top: 24px;
+		left: 5%;
+		width: 90%;
+		text-align: center;
+		h2 { font-size: clamp(1.25rem, 2.6vw, 2.5rem); font-weight: 400; }
+	}
+
+	&__eyebrow {
+		margin-bottom: 8px;
+		color: #a0c58e;
+		font-size: 0.7rem;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+	}
+
+	&__filters {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 6px 20px;
+		margin-top: 12px;
+
+		button {
+			padding: 8px 0;
+			border: 0;
+			border-bottom: 1px solid transparent;
+			background: transparent;
+			color: #bac8b5;
+			font: inherit;
+			font-size: 0.8rem;
+			cursor: pointer;
+			transition: color 0.2s, border-color 0.2s;
+			span { margin-left: 4px; font-size: 0.65rem; opacity: 0.6; }
+			&[aria-pressed="true"], &:hover { color: #e7f9d5; border-color: #75c768; }
+			&:focus-visible { outline: 2px solid #a0d793; outline-offset: 4px; }
+		}
+	}
+
+	&__universe { position: absolute; inset: 0; pointer-events: none; }
+
+	&__planet {
+		position: absolute;
+		top: 32%;
+		left: 50%;
+		width: clamp(140px, 20vw, 250px);
+		aspect-ratio: 1;
+		transform: translate(-50%, -50%);
+		animation: planet-float 9s ease-in-out infinite;
+	}
+
+	&__planet-halo {
+		position: absolute;
+		inset: -55%;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(235, 175, 74, 0.24), rgba(117, 199, 104, 0.08) 45%, transparent 70%);
+		animation: planet-halo 8s ease-in-out infinite alternate;
+	}
+
+	&__planet-surface {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		overflow: hidden;
+		border-radius: 50%;
+		background:
+			radial-gradient(circle at 28% 22%, rgba(255, 243, 191, 0.9), transparent 35%),
+			linear-gradient(145deg, #e6b85e, #a2763a 48%, #704330 85%);
+		box-shadow: inset -24px -20px 40px #321e18, inset 4px 3px 14px rgba(255, 239, 178, 0.6), 0 0 35px rgba(202, 169, 75, 0.2);
+
+		&::before {
+			content: '';
+			position: absolute;
+			background:
+				radial-gradient(ellipse at 28% 35%, rgba(255, 215, 157, 0.95), transparent 42%),
+				radial-gradient(ellipse at 72% 68%, rgba(139, 73, 46, 0.95), transparent 45%),
+				radial-gradient(ellipse at 70% 16%, rgba(255, 181, 116, 0.9), transparent 40%),
+				radial-gradient(ellipse at 30% 82%, rgba(190, 120, 66, 0.9), transparent 42%),
+				linear-gradient(130deg, #ffe2ae, #c38453 58%, #724536);
+			inset: -15%;
+			animation: planet-atmosphere 24s ease-in-out infinite alternate;
+		}
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			background: radial-gradient(circle at 32% 25%, transparent 20%, rgba(49, 24, 17, 0.8) 85%);
+		}
+	}
+
+	&__planet-ring {
+		position: absolute;
+		inset: -32%;
+		border: 18px solid rgba(225, 183, 126, 0.38);
+		border-radius: 50%;
+		transform: rotate(-25deg) scaleY(0.32);
+		box-shadow: 0 0 0 3px rgba(242, 212, 139, 0.15), 0 0 0 10px rgba(199, 142, 91, 0.12), inset 0 0 12px rgba(238, 215, 152, 0.2);
+		&::after {
+			content: '';
+			position: absolute;
+			inset: -11px;
+			border: 3px solid transparent;
+			border-top-color: rgba(255, 230, 157, 0.7);
+			border-left-color: rgba(188, 213, 142, 0.3);
+			border-radius: inherit;
+			animation: ring-light 26s linear infinite;
+		}
+		&_back { z-index: 1; }
+		&_front { z-index: 3; clip-path: inset(50% -15% -15%); }
+	}
+
+	&__orbit-line {
+		position: absolute;
+		top: 39%;
+		left: 50%;
+		width: 145%;
+		height: 28%;
+		border: 1px solid rgba(161, 191, 126, 0.18);
+		border-radius: 50%;
+		transform: translate(-50%, -50%) rotate(-8deg);
+		&_2 { width: 185%; height: 40%; transform: translate(-50%, -50%) rotate(9deg); opacity: 0.5; }
+	}
+
+	&__wrapper { position: absolute; inset: 0; perspective: 1200px; }
+	&__project { position: absolute; left: 50%; top: 58%; will-change: transform, opacity; }
+
+	&__navigation {
+		position: absolute;
+		z-index: 200;
+		bottom: 20px;
+		left: 50%;
+		width: min(80%, 420px);
+		transform: translateX(-50%);
+		text-align: center;
+		font-size: 0.75rem;
+		color: #bed1b2;
+		> span { letter-spacing: 0.15em; }
+		p { margin-top: 8px; font-size: 0.65rem; }
+	}
+
+	&__progress {
+		height: 2px;
+		margin-top: 12px;
+		background: rgba(168, 196, 147, 0.15);
+		span { display: block; height: 100%; background: #a0c58e; transform-origin: left; }
+	}
+}
+
+@media (max-width: 600px) {
+	.works {
+		&__heading { top: 16px; }
+		&__filters { gap: 4px 14px; }
+		&__planet { top: 32%; width: 145px; }
+		&__navigation { bottom: 16px; }
+	}
+}
+
+@media (max-height: 650px) and (min-width: 700px) {
+	.works {
+		&__heading { top: 12px; left: 3%; width: 38%; text-align: left; }
+		&__filters { justify-content: flex-start; }
+		&__planet { left: 74%; top: 24%; width: 115px; }
+		&__project { top: 53%; }
+		&__navigation { left: auto; right: 3%; width: 24%; transform: none; }
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.works {
+		&__sticky { position: relative; height: auto; padding: 32px 20px; }
+		&__heading { position: relative; top: auto; left: auto; width: 100%; }
+		&__universe { display: none; }
+		&__wrapper { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 32px; perspective: none; }
+		&__project { position: relative; top: auto; left: auto; }
+		&__navigation { display: none; }
+	}
+}
+
+@keyframes planet-float {
+	0%, 100% { transform: translate(-50%, -50%) rotate(-2deg); }
+	50% { transform: translate(-50%, calc(-50% - 8px)) rotate(2deg); }
+}
+
+@keyframes planet-halo {
+	from { opacity: 0.7; transform: scale(0.95); }
+	to { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes planet-atmosphere {
+	from { transform: translate(-3%, -2%) rotate(-6deg); }
+	to { transform: translate(3%, 2%) rotate(6deg); }
+}
+
+@keyframes ring-light {
+	to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.works__planet, .works__planet-halo, .works__planet-surface::before, .works__planet-ring::after { animation: none; }
+}
+
+@media (min-width: 1000px) {
+	.works__planet { top: 37%; }
+}
+
+// A world owns its planet, orbit and cards. Transitions move the whole world.
+.works__world {
+	--world-y: 32%;
+	position: absolute;
+	inset: 0;
+	transform-origin: 50% var(--world-y);
+	transform-style: preserve-3d;
+}
+.works__world-title { display: none; }
+.works__world .works__planet { top: var(--world-y); animation: none; }
+.works__planet-body { position: relative; width: 100%; height: 100%; animation: planet-drift 9s ease-in-out infinite; }
+.works__world .works__project { top: var(--world-y); }
+.works__world .works__orbit-line {
+	top: var(--world-y);
+	width: var(--orbit-width, 1000px);
+	height: var(--orbit-height, 400px);
+	transform: translate(-50%, -50%);
+}
+.works__world .works__orbit-line_2 { width: calc(var(--orbit-width, 1000px) * 0.85); height: calc(var(--orbit-height, 400px) * 0.85); }
+.works__current-planet { color: #ead6ab; }
+.works__world_mobile .works__planet-surface::before {
+	background: radial-gradient(ellipse at 28% 25%, #ffe4cd, transparent 50%), radial-gradient(ellipse at 70% 75%, #985744, transparent 55%), linear-gradient(140deg, #fac6a5, #d78669 55%, #76443f);
+}
+.works__world_mobile .works__planet-ring { border-width: 8px; }
+.works__world_desktop .works__planet-surface::before {
+	background: radial-gradient(ellipse at 28% 30%, #ffe7ad, transparent 50%), radial-gradient(ellipse at 70% 70%, #624331, transparent 55%), linear-gradient(130deg, #ddb47b, #b47743 55%, #573e32);
+}
+.works__world_desktop .works__planet-ring { transform: rotate(24deg) scaleY(0.32); }
+.works__world_games .works__planet-surface::before {
+	background: radial-gradient(ellipse at 24% 20%, #f4ddc4, transparent 50%), radial-gradient(ellipse at 70% 75%, #534259, transparent 55%), linear-gradient(140deg, #bda2b6, #967496 55%, #45344b);
+}
+.works__world_games .works__planet-halo { background: radial-gradient(circle, rgba(205, 157, 181, 0.28), rgba(219, 174, 110, 0.1) 45%, transparent 70%); }
+.works__world_ai .works__planet-surface::before { background: radial-gradient(ellipse at 25% 25%, #ffe8c7, transparent 48%), linear-gradient(130deg, #c7afcf, #947cba 55%, #49395d); }
+@keyframes planet-drift {
+	0%, 100% { transform: translateY(0) rotate(-2deg); }
+	50% { transform: translateY(-6px) rotate(2deg); }
+}
+@media (min-width: 1000px) { .works__world { --world-y: 37%; } }
+@media (max-height: 650px) and (min-width: 700px) { .works__world { --world-y: 32%; } }
+@media (prefers-reduced-motion: reduce) {
+	.works__world { position: relative; transform: none; margin-top: 32px; }
+	.works__world-title { display: block; margin: 16px 0; font-weight: 400; text-align: center; color: #ead6ab; }
+	.works__world .works__project { top: auto; }
+	.works__planet-body { animation: none; }
+}
+
+// Restore the original nested 3D orbit: plane -> rotating orbit -> upright card.
+.works__world {
+	--orbit-tilt: 75deg;
+	transform-origin: 50% calc(var(--world-y) + min(45vh, 420px));
+}
+.works__sticky { perspective: none; }
+// Keep the camera on a stable inner layer while the section enters/leaves sticky positioning.
+.works__camera {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	perspective: var(--scene-perspective, 2400px);
+	perspective-origin: 50% var(--world-y, 50%);
+	transform: translateZ(0);
+	transform-style: preserve-3d;
+}
+.works__world .works__wrapper {
+	position: absolute;
+	left: 50%; top: var(--world-y);
+	width: 0; height: 0;
+	perspective: none;
+	transform-style: preserve-3d;
+	transform: rotateX(var(--orbit-tilt));
+}
+.works__orbit {
+	position: absolute;
+	left: 0; top: 0;
+	width: calc(var(--orbit-radius) * 2);
+	height: calc(var(--orbit-radius) * 2);
+	margin-left: calc(var(--orbit-radius) * -1);
+	margin-top: calc(var(--orbit-radius) * -1);
+	transform-style: preserve-3d;
+}
+.works__world .works__orbit .works__project { position: absolute; left: 100%; top: 50%; transform-style: preserve-3d; }
+.works__world .works__planet { width: clamp(360px, 48vw, 560px); }
+@media (max-width: 900px) { .works__world { --orbit-tilt: 60deg; } }
+@media (prefers-reduced-motion: reduce) {
+	.works__world .works__wrapper { position: relative; left: auto; top: auto; width: 100%; height: auto; transform: none; }
+	.works__orbit { position: relative; left: auto; top: auto; width: auto; height: auto; margin: 0; }
+	.works__world .works__orbit .works__project { position: relative; left: auto; top: auto; }
+}
+
+// Perspective keeps the far side behind the planet and clear of the heading.
+.works__world { perspective: none; }
+.works__world .works__universe { transform-style: preserve-3d; }
+.works__world .works__wrapper { transform: translateZ(var(--orbit-depth, -800px)) rotateX(var(--orbit-tilt)); }
+.works__world .works__planet { width: var(--planet-size, 1100px); transform: translate(-50%, -50%) translateZ(var(--orbit-depth, -800px)); }
+@media (prefers-reduced-motion: reduce) {
+	.works__world { perspective: none; }
+	.works__world .works__wrapper { transform: none; }
+	.works__camera { position: relative; perspective: none; transform: none; }
+}
+
+// Empty orbital planes must never cover links on a neighbouring card.
+.works__world, .works__wrapper, .works__orbit { pointer-events: none; }
+.works__project { pointer-events: auto; }
+.works__world .works__orbit-line {
+	width: var(--orbit-width); height: var(--orbit-width);
+	transform: translate(-50%, -50%) translateZ(calc(var(--orbit-depth) - 10px)) rotateX(var(--orbit-tilt));
+}
+.works__world .works__orbit-line_2 { width: calc(var(--orbit-width) * 0.85); height: calc(var(--orbit-width) * 0.85); }

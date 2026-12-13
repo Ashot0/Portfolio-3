@@ -1,0 +1,160 @@
+.hero {
+	z-index: 10;
+	position: relative;
+	width: 100vw;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+
+	&__bg-rotate {
+		max-width: 130vh;
+		position: absolute;
+		opacity: 0.5;
+		top: 0%;
+		transform: translate(0%, -50%);
+	}
+
+	&__header {
+		position: absolute;
+		top: 5vh;
+		left: 2vw;
+		width: 7.5vw;
+		object-fit: cover;
+		opacity: 0.6;
+		filter: drop-shadow(0px 0px 4px #75c768ff);
+	}
+
+	&__parallax {
+		order: 0;
+		overflow: hidden;
+		top: 0;
+		position: relative;
+		height: 100vh;
+		flex-shrink: 0;
+		width: 100vw;
+	}
+
+	&__technologies {
+		order: 2;
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		margin-top: 0;
+		padding: 32px 24px 64px;
+		width: 100%;
+	}
+}
+
+.parallax {
+	position: relative;
+
+	&__wrapper {
+		pointer-events: none;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		transform-origin: center;
+		height: 100vh;
+		width: 100vw;
+		position: absolute;
+	}
+
+	&__img {
+		position: absolute;
+		max-width: 90%;
+		top: 50vh;
+		left: 50vw;
+		transform: translate(-50%, -50%);
+		opacity: 0.7;
+	}
+
+	&__text-block {
+		position: absolute;
+		width: 100%;
+		top: 50vh;
+		left: 50vw;
+		transform: translate(-50%, -50%);
+		display: block;
+		display: flex;
+		flex-direction: column;
+		gap: 5vh;
+	}
+
+	&__text {
+		font-size: 7rem;
+		height: 120px;
+		overflow: hidden;
+
+		&_1 {
+			position: relative;
+			top: 0%;
+			left: calc(50vw - 450px);
+		}
+
+		&_2 {
+			position: relative;
+			left: calc(50vw - 575px);
+		}
+
+		&_3 {
+			position: relative;
+			left: calc(50vw - 150px);
+		}
+	}
+}
+
+@media (orientation: portrait) {
+	.hero {
+
+		&__header {
+			position: absolute;
+			top: 5vh;
+			left: 2vw;
+			width: 10vh;
+		}
+
+	}
+}
+
+@media (max-width: 1120px) {
+	.parallax {
+		&__text-block {
+			gap: 3%;
+		}
+
+		&__text {
+			height: 10vw;
+			flex-direction: column;
+			font-size: 10vw;
+
+			&_1 {
+				left: 10vw;
+			}
+
+			&_2 {
+				left: 17vw;
+			}
+
+			&_3 {
+				left: 19vw;
+			}
+		}
+	}
+}
+.parallax__text :deep(.text__wrapper),
+.parallax__text :deep(.text) { height: 100%; }
+
+@media (orientation: portrait), (max-height: 600px) {
+	.hero__left-block {
+		order: 1;
+		position: relative;
+		top: auto;
+		right: auto;
+		height: 90px;
+		margin-top: 0;
+		flex-shrink: 0;
+	}
+}
